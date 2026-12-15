@@ -1,0 +1,28 @@
+{
+  "name": "Aarav Sharma",
+  "email": "aarav.sharma@example.com",
+  "phone": "+91-9876543210",
+  "course": "B.Tech",
+  "branch": "Computer Science & Engineering",
+  "graduation_year": 2026,
+  "cgpa": "8.4 / 10",
+  "location": "Bengaluru, India",
+  "target_roles": [
+    "Software Engineer Fresher",
+    "Junior Backend Developer",
+    "Python Developer Fresher",
+    "Associate Software Engineer"
+  ],
+  "skills": [
+    "Python",
+    "SQL",
+    "FastAPI",
+    "Git",
+    "Data Structures & Algorithms",
+    "HTML/CSS/JavaScript"
+  ],
+  "projects_summary": "Built a REST API task manager using FastAPI + PostgreSQL and a real-time chat app using WebSockets.",
+  "portfolio_or_github": "https://github.com/yourusername",
+  "linkedin": "https://linkedin.com/in/yourusername",
+  "resume_path": "sample_resume.txt"
+}

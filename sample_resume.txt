@@ -1,0 +1,16 @@
+AARAV SHARMA
+B.Tech in Computer Science & Engineering (2026) | CGPA: 8.4/10
+Email: aarav.sharma@example.com | Phone: +91-9876543210 | Location: Bengaluru, India
+GitHub: https://github.com/yourusername | LinkedIn: https://linkedin.com/in/yourusername
+
+SKILLS
+- Languages: Python, SQL, JavaScript
+- Frameworks & Tools: FastAPI, Git, Docker, REST APIs
+- Core CS: Data Structures & Algorithms, OOP, DBMS, Operating Systems
+
+PROJECTS
+1. TaskFlow API: Built a multi-user REST API using FastAPI, SQLAlchemy, and PostgreSQL with JWT authentication.
+2. Real-Time Chat App: Implemented WebSocket-based group messaging with Python and Redis.
+
+EDUCATION
+B.Tech in Computer Science & Engineering (2022 - 2026)
