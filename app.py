@@ -162,7 +162,7 @@ def main() -> None:
     with f4:
         work_mode = st.selectbox("Work Mode", ["Any", "Remote", "Hybrid", "On-site"], index=0)
 
-    k1, k2, k3 = st.columns([3, 1.5, 1])
+    k1, k2, k3, k4 = st.columns([2.5, 1.5, 1.5, 1])
     with k1:
         extra_keywords = st.text_input(
             "Tech Stack / Keywords",
@@ -171,6 +171,12 @@ def main() -> None:
     with k2:
         include_hr_email = st.checkbox("Prioritize HR email postings", value=True)
     with k3:
+        auto_send = st.checkbox(
+            "Auto-send HR emails",
+            value=gmail_ok,
+            help="Automatically send via Gmail SMTP whenever an HR email is found (requires GMAIL_APP_PASSWORD).",
+        )
+    with k4:
         max_jobs = st.number_input("Max Jobs", min_value=1, max_value=10, value=3)
 
     query_parts = [role_input.strip()]
@@ -187,7 +193,7 @@ def main() -> None:
     if extra_keywords.strip():
         query_parts.append(extra_keywords.strip())
     if include_hr_email:
-        query_parts.append("apply email hr@")
+        query_parts.append('"send resume" "hr@" -site:linkedin.com -site:naukri.com -site:indeed.com')
 
     composed_query = " ".join(part for part in query_parts if part)
     col_q, col_run = st.columns([4.5, 1.5])
@@ -201,6 +207,7 @@ def main() -> None:
     if run_clicked:
         os.environ["UI_MODE"] = "true"
         os.environ["DRY_RUN"] = "false"
+        os.environ["AUTO_SEND_EMAIL"] = "true" if auto_send else "false"
         fresh_profile = load_candidate_profile(profile_path)
         fresh_profile["experience_level"] = exp_level
         fresh_profile["work_mode"] = work_mode

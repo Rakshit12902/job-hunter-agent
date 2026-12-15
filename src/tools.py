@@ -195,16 +195,34 @@ def send_hr_email_tool(recipient_email: str, subject: str, body: str) -> str:
             f"DRY_RUN enabled. Draft saved to {draft_file}. Email was NOT sent."
         )
 
-    if os.getenv("UI_MODE", "false").lower() == "true":
-        return (
-            f"Draft queued for user approval in the UI ({draft_file}). "
-            "Email will be sent when approved."
-        )
-
     if not EMAIL_REGEX.fullmatch(recipient_email.strip()):
         return (
             f"Invalid or missing recipient email '{recipient_email}'. "
             f"Draft saved to {draft_file}. Email was NOT sent."
+        )
+
+    auto_send = os.getenv("AUTO_SEND_EMAIL", "false").lower() == "true"
+    if auto_send:
+        try:
+            _send_via_gmail_smtp(recipient_email.strip(), subject, body, resume_path)
+            meta_file = draft_file.with_suffix(".json")
+            if meta_file.exists():
+                meta = json.loads(meta_file.read_text(encoding="utf-8"))
+                meta["status"] = "sent"
+                meta_file.write_text(
+                    json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8"
+                )
+            return f"Email automatically sent to {recipient_email} (saved at {draft_file})."
+        except Exception as exc:
+            return (
+                f"Auto-send failed for {recipient_email}: {exc}. "
+                f"Draft is preserved at {draft_file} for manual approval."
+            )
+
+    if os.getenv("UI_MODE", "false").lower() == "true":
+        return (
+            f"Draft queued for user approval in the UI ({draft_file}). "
+            "Email will be sent when approved."
         )
 
     try:

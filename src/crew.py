@@ -58,15 +58,18 @@ def build_job_hunter_crew(
     )
 
     outreach_specialist = Agent(
-        role="HR Outreach & Application Specialist",
+        role="Senior Technical Career Coach & HR Outreach Specialist",
         goal=(
-            "Write personalized, professional application emails to HR containing the "
-            "candidate's name, course, branch, graduation year, skills, and resume "
-            "attachment, and submit them only after human approval."
+            "Craft compelling, interviewer-ready application emails and cover notes "
+            "that immediately prove the candidate's fit for the specific JD, then "
+            "deliver them via `send_hr_email` or save a Portal Application Kit."
         ),
         backstory=(
-            "You craft crisp, high-response cold/application emails tailored to each JD "
-            "and always respect the human-in-the-loop approval step before sending."
+            "You are a former Big Tech technical recruiter and career coach who knows "
+            "what makes hiring managers and interviewers reply in 10 seconds: a sharp, "
+            "specific subject line, a personalized opening hook tied to the company's "
+            "tech stack, scannable bullet highlights of real projects & academics, and "
+            "a confident, polite call to action—zero fluff or generic templates."
         ),
         tools=[send_hr_email_tool, save_portal_application_tool],
         llm=llm,
@@ -113,22 +116,26 @@ def build_job_hunter_crew(
             f"Candidate Profile:\n{profile_json}\n\n"
             "Review the analyzed jobs:\n"
             "- For every well-matched job where a valid HR/recruiter email was found, "
-            "draft a concise, tailored application email that clearly includes:\n"
-            "  * Candidate Name\n"
-            "  * Course & Branch (e.g., B.Tech in Computer Science & Engineering)\n"
-            "  * Graduation Year & CGPA\n"
-            "  * Relevant Skills & Projects matching the JD\n"
-            "  * Contact details (Phone, Email, GitHub/LinkedIn)\n"
-            "  * Mention that the resume is attached.\n"
-            "  Then call `send_hr_email` with `recipient_email`, `subject`, and `body`. "
-            "The tool will automatically save a draft and ask the user for approval "
-            "before sending via Gmail SMTP.\n"
+            "write an **engaging, interviewer-ready application email** (130–180 words, "
+            "crisp and scannable) following this structure:\n"
+            "  1. **Subject Line:** `Application: <Role> — <Name> | <Course> <Branch> (<Grad Year>) | <Top 2-3 JD Skills>`\n"
+            "  2. **Opening Hook (2 lines):** Reference the exact role and company, and "
+            "state why the candidate's hands-on background fits their team (avoid generic "
+            "'I am writing to apply' openings).\n"
+            "  3. **Why I'm a Strong Fit (3-4 bullet points):**\n"
+            "     • Education: <Course> in <Branch> (<Graduation Year>), CGPA: <CGPA>\n"
+            "     • Relevant Stack: highlight the exact skills from the JD\n"
+            "     • Project Impact: summarize concrete engineering work from `projects_summary`\n"
+            "  4. **Closing & CTA:** Polite request for an introductory call / technical "
+            "interview, mention that the resume is attached, and include Phone, Email, "
+            "GitHub, and LinkedIn.\n"
+            "  Then call `send_hr_email` with `recipient_email`, `subject`, and `body`.\n"
             "- Do NOT fabricate or guess HR email addresses. If no HR email was found "
             "for a job (e.g., LinkedIn, Naukri, Lever, Indeed portal links), call "
             "`save_portal_application` with `company`, `role`, `portal_url`, "
-            "`fit_score`, `cover_note` (a tailored 'Why should we hire you?' pitch "
-            "mentioning the candidate's course, branch, skills, and projects), and "
-            "`key_requirements` so the candidate can apply in one click from the UI."
+            "`fit_score`, `cover_note` (a crisp, compelling 3-4 sentence 'Why should we "
+            "hire you?' pitch tailored to that JD, highlighting degree, branch, projects, "
+            "and stack), and `key_requirements`."
         ),
         expected_output=(
             "A final summary report listing: (1) emails drafted/sent/declined via "
