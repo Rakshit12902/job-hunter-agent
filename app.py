@@ -57,12 +57,23 @@ def _load_json_items(folder_name: str) -> list[tuple[Path, dict]]:
     return items
 
 
+def _sync_streamlit_secrets() -> None:
+    """Copy Streamlit Cloud secrets into os.environ when running on Streamlit Cloud."""
+    try:
+        for key in ("MODEL", "GEMINI_API_KEY", "GMAIL_SENDER_EMAIL", "GMAIL_APP_PASSWORD"):
+            if key in st.secrets and not os.getenv(key):
+                os.environ[key] = str(st.secrets[key])
+    except Exception:
+        pass
+
+
 def main() -> None:
     st.set_page_config(
         page_title="Job Hunter Agent (CrewAI)",
         page_icon="💼",
         layout="wide",
     )
+    _sync_streamlit_secrets()
     st.title("💼 Fresher IT Job Hunter Agent (Live View)")
     st.caption(
         "Watch the 3-agent CrewAI pipeline search jobs, read JDs, extract HR emails, "
